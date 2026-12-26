@@ -14,6 +14,7 @@ check-requirements:
     cargo --version
     terraform --version
     aws --version
+    jq --version
 
 install: check-requirements
     rustup target add wasm32-unknown-unknown
@@ -32,3 +33,8 @@ serve: dist start-dist
 
 clean:
     trunk clean
+
+deploy:
+    terraform -chdir="{{repo_dir}}/terraform" apply -auto-approve
+
+release: clean dist deploy

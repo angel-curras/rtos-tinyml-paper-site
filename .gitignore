@@ -25,3 +25,5 @@ rustc-ice-*.txt
 
 # Built site
 dist/
+
+**/*.env
