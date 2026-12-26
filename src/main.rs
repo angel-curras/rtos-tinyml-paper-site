@@ -27,29 +27,32 @@ const IEEE_QUERY: &str = r#"("Document Title":inference OR "Document Title":Tiny
 AND ("Document Title":microcontroller OR "Document Title":microcontrollers
  OR "Document Title":MCU OR "Document Title":MCUs OR "Document Title":"Cortex-M"
  OR "Document Title":ESP32 OR "Document Title":ESP8266 OR "Document Title":STM32
- OR "Document Title":MSP430 OR "Document Title":"intermittent systems"
  OR "Abstract":microcontroller OR "Abstract":microcontrollers
  OR "Abstract":MCU OR "Abstract":MCUs OR "Abstract":"Cortex-M"
- OR "Abstract":ESP32 OR "Abstract":ESP8266 OR "Abstract":STM32
- OR "Abstract":MSP430 OR "Abstract":"intermittent systems")
+ OR "Abstract":ESP32 OR "Abstract":ESP8266 OR "Abstract":STM32)
 AND ("Document Title":scheduling OR "Document Title":preemption OR "Document Title":deadline
  OR "Document Title":deadlines OR "Document Title":schedulability OR "Document Title":WCET
  OR "Document Title":jitter OR "Document Title":"inference schedule"
- OR "Document Title":deterministic OR "Document Title":"real-time inference"
+ OR "Document Title":deterministic OR "Document Title":RTOS OR "Document Title":FreeRTOS
+ OR "Document Title":Zephyr OR "Document Title":"timing guarantee"
+ OR "Document Title":"timing guarantees" OR "Document Title":predictability
+ OR "Document Title":predictable OR "Document Title":"real-time inference"
  OR "Abstract":scheduling OR "Abstract":preemption OR "Abstract":deadline
  OR "Abstract":deadlines OR "Abstract":schedulability OR "Abstract":WCET
  OR "Abstract":jitter OR "Abstract":"inference schedule"
- OR "Abstract":deterministic OR "Abstract":"real-time inference")"#;
+ OR "Abstract":deterministic OR "Abstract":RTOS OR "Abstract":FreeRTOS
+ OR "Abstract":Zephyr OR "Abstract":"timing guarantee"
+ OR "Abstract":"timing guarantees" OR "Abstract":predictability
+ OR "Abstract":predictable OR "Abstract":"real-time inference")"#;
 
 const ACM_QUERY: &str = r#"(Title:(inference OR TinyML OR "neural network" OR "neural networks" OR "deep learning" OR DNN OR DNNs OR CNN OR CNNs OR "machine learning")
  OR Abstract:(inference OR TinyML OR "neural network" OR "neural networks" OR "deep learning" OR DNN OR DNNs OR CNN OR CNNs OR "machine learning"))
-AND (Title:(microcontroller OR microcontrollers OR MCU OR MCUs OR "Cortex-M" OR ESP32 OR ESP8266 OR STM32 OR MSP430 OR "intermittent systems")
- OR Abstract:(microcontroller OR microcontrollers OR MCU OR MCUs OR "Cortex-M" OR ESP32 OR ESP8266 OR STM32 OR MSP430 OR "intermittent systems"))
-AND (Title:(scheduling OR preemption OR deadline OR deadlines OR schedulability OR WCET OR jitter OR "inference schedule" OR deterministic OR "real-time inference")
- OR Abstract:(scheduling OR preemption OR deadline OR deadlines OR schedulability OR WCET OR jitter OR "inference schedule" OR deterministic OR "real-time inference"))
-AND (E-Publication Date: (01/01/2018 TO 12/31/2026))"#;
+AND (Title:(microcontroller OR microcontrollers OR MCU OR MCUs OR "Cortex-M" OR ESP32 OR ESP8266 OR STM32)
+ OR Abstract:(microcontroller OR microcontrollers OR MCU OR MCUs OR "Cortex-M" OR ESP32 OR ESP8266 OR STM32))
+AND (Title:(scheduling OR preemption OR deadline OR deadlines OR schedulability OR WCET OR jitter OR "inference schedule" OR deterministic OR RTOS OR FreeRTOS OR Zephyr OR "timing guarantee" OR "timing guarantees" OR predictability OR predictable OR "real-time inference")
+ OR Abstract:(scheduling OR preemption OR deadline OR deadlines OR schedulability OR WCET OR jitter OR "inference schedule" OR deterministic OR RTOS OR FreeRTOS OR Zephyr OR "timing guarantee" OR "timing guarantees" OR predictability OR predictable OR "real-time inference"))"#;
 
-const ARXIV_QUERY: &str = r#"((ti:inference OR abs:inference) OR (ti:TinyML OR abs:TinyML) OR (ti:"neural network" OR abs:"neural network") OR (ti:"neural networks" OR abs:"neural networks") OR (ti:"deep learning" OR abs:"deep learning") OR (ti:DNN OR abs:DNN) OR (ti:DNNs OR abs:DNNs) OR (ti:CNN OR abs:CNN) OR (ti:CNNs OR abs:CNNs) OR (ti:"machine learning" OR abs:"machine learning")) AND ((ti:microcontroller OR abs:microcontroller) OR (ti:microcontrollers OR abs:microcontrollers) OR (ti:MCU OR abs:MCU) OR (ti:MCUs OR abs:MCUs) OR (ti:"Cortex-M" OR abs:"Cortex-M") OR (ti:ESP32 OR abs:ESP32) OR (ti:ESP8266 OR abs:ESP8266) OR (ti:STM32 OR abs:STM32) OR (ti:MSP430 OR abs:MSP430) OR (ti:"intermittent systems" OR abs:"intermittent systems")) AND ((ti:scheduling OR abs:scheduling) OR (ti:preemption OR abs:preemption) OR (ti:deadline OR abs:deadline) OR (ti:deadlines OR abs:deadlines) OR (ti:schedulability OR abs:schedulability) OR (ti:WCET OR abs:WCET) OR (ti:jitter OR abs:jitter) OR (ti:"inference schedule" OR abs:"inference schedule") OR (ti:deterministic OR abs:deterministic) OR (ti:"real-time inference" OR abs:"real-time inference")) AND submittedDate:[202501010000 TO 202612312359]"#;
+const ARXIV_QUERY: &str = r#"((ti:inference OR abs:inference) OR (ti:TinyML OR abs:TinyML) OR (ti:"neural network" OR abs:"neural network") OR (ti:"neural networks" OR abs:"neural networks") OR (ti:"deep learning" OR abs:"deep learning") OR (ti:DNN OR abs:DNN) OR (ti:DNNs OR abs:DNNs) OR (ti:CNN OR abs:CNN) OR (ti:CNNs OR abs:CNNs) OR (ti:"machine learning" OR abs:"machine learning")) AND ((ti:microcontroller OR abs:microcontroller) OR (ti:microcontrollers OR abs:microcontrollers) OR (ti:MCU OR abs:MCU) OR (ti:MCUs OR abs:MCUs) OR (ti:"Cortex-M" OR abs:"Cortex-M") OR (ti:ESP32 OR abs:ESP32) OR (ti:ESP8266 OR abs:ESP8266) OR (ti:STM32 OR abs:STM32)) AND ((ti:scheduling OR abs:scheduling) OR (ti:preemption OR abs:preemption) OR (ti:deadline OR abs:deadline) OR (ti:deadlines OR abs:deadlines) OR (ti:schedulability OR abs:schedulability) OR (ti:WCET OR abs:WCET) OR (ti:jitter OR abs:jitter) OR (ti:"inference schedule" OR abs:"inference schedule") OR (ti:deterministic OR abs:deterministic) OR (ti:RTOS OR abs:RTOS) OR (ti:FreeRTOS OR abs:FreeRTOS) OR (ti:Zephyr OR abs:Zephyr) OR (ti:"timing guarantee" OR abs:"timing guarantee") OR (ti:"timing guarantees" OR abs:"timing guarantees") OR (ti:predictability OR abs:predictability) OR (ti:predictable OR abs:predictable) OR (ti:"real-time inference" OR abs:"real-time inference")) AND submittedDate:[202501010000 TO 202612312359]"#;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Page {
@@ -170,18 +173,30 @@ fn Home() -> impl IntoView {
 fn SearchQueries() -> impl IntoView {
     view! {
         <section>
-            <h2>"Search Queries"</h2>
+            <h2>"Final Search Queries"</h2>
             <div class="query-list">
-                <Query source="IEEE Xplore" query=IEEE_QUERY />
-                <Query source="ACM Digital Library" query=ACM_QUERY />
-                <Query source="arXiv" query=ARXIV_QUERY />
+                <Query
+                    source="IEEE Xplore"
+                    instructions="Use Advanced Search → Command Search. Apply the 2018–2026 publication-year filter and select Conferences and Journals."
+                    query=IEEE_QUERY
+                />
+                <Query
+                    source="ACM Digital Library"
+                    instructions="Select The ACM Full-Text Collection. Paste into Advanced Search → View Query Syntax → Edit Query and set the electronic publication date to January 2018 through December 2026."
+                    query=ACM_QUERY
+                />
+                <Query
+                    source="arXiv"
+                    instructions="Pass the query as the arXiv API search_query parameter. The query includes the 2025–2026 submission date filter."
+                    query=ARXIV_QUERY
+                />
             </div>
         </section>
     }
 }
 
 #[component]
-fn Query(source: &'static str, query: &'static str) -> impl IntoView {
+fn Query(source: &'static str, instructions: &'static str, query: &'static str) -> impl IntoView {
     let status = RwSignal::new("Copy");
 
     let copy = move |ev: leptos::ev::MouseEvent| {
@@ -207,6 +222,7 @@ fn Query(source: &'static str, query: &'static str) -> impl IntoView {
                     {move || status.get()}
                 </button>
             </summary>
+            <p>{instructions}</p>
             <pre><code>{query}</code></pre>
         </details>
     }
