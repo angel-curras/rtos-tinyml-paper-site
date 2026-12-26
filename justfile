@@ -17,13 +17,18 @@ check-requirements:
 
 install: check-requirements
     rustup target add wasm32-unknown-unknown
-    cargo install --locked trunk
+    cargo install --locked trunk miniserve
 
-start:
-    trunk serve --open
+start port="8080":
+    trunk serve --open --port {{port}}
 
 dist:
     trunk build --release
 
-start-dist:
-    trunk serve --open
+start-dist port="8080" interface="127.0.0.1":
+    miniserve "{{repo_dir}}/dist" --index index.html --port {{port}} --interfaces {{interface}}
+
+serve: dist start-dist
+
+clean:
+    trunk clean
