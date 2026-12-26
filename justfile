@@ -18,3 +18,12 @@ check-requirements:
 install: check-requirements
     rustup target add wasm32-unknown-unknown
     cargo install --locked trunk
+
+start:
+    trunk serve --open
+
+dist:
+    trunk build --release
+
+start-dist:
+    trunk serve --open
